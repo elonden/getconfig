@@ -41,10 +41,5 @@ if [[ $? == 0 ]]; then
     echo "Success"
     else
     echo "Failed"
+    exit 1
 fi
-
-
-
-
-
-
