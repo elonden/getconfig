@@ -72,7 +72,7 @@ ENCRYPT2="p2"
 USAGE()
 {
 echo "
-VERSION=$VERSION
+VERSION=${GCVERSION}
 
 GetConfig is specifically designed to be non-intrusive.
 It will not impact system performance as even on slow systems it only take between 2 & 10 minutes to run.
@@ -112,7 +112,7 @@ exit
 die() {
     ## if something goes wrong in the script exit with called error-code
     clear
-        printf "Error:\nCategory : %-2s \nSeverity : %-2s \nSequence : %2s \nDescription : %-50s \n" $1 $2 $3 "$4"
+        printf "Error:\nCategory : %-2s \nSeverity : %-2s \nSequence : %2s \nDescription : %-50s \n" "${1}" "${2}" "${3}" "${4}"
         if [[ -z "${TEMPDIR}" ]] ; then 
             if [[ -d "${TEMPDIR}" ]] ;then
             rm -fR "${TEMPDIR}"

@@ -19,11 +19,10 @@
 
 set -o nounset                              # Treat unset variables as an error
 
-mkselfdir=~/Desktop/scripts/makeself
+mkselfdir=./apps
 mkcommand=${mkselfdir}/makeself.sh
 
-scriptdir=~/Desktop/scripts/GetConfig/Linux
-
+scriptdir=./
 
 ${mkcommand}    --gzip \
                 --tar-extra "--exclude=.git --exclude=apps --exclude=.vscode --exclude=getconfig.run --exclude=getconfig_diag.drawio --exclude=README.md" \
@@ -37,6 +36,12 @@ ${mkcommand}    --gzip \
                 getconfig.run \
                 GetConfig \
                 ./getconfig.sh
+
+if [[ $? == 0 ]]; then
+    echo "Success"
+    else
+    echo "Failed"
+fi
 
 
 
