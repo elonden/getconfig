@@ -1,4 +1,4 @@
 createrun:
   script: ./apps/msgc.sh
   tags: 
-    -glci
+    - glci
