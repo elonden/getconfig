@@ -25,7 +25,7 @@ mkcommand=${mkselfdir}/makeself.sh
 scriptdir=./
 
 ${mkcommand}    --gzip \
-                --tar-extra "--exclude=.gitignore --exclude=.gitlab-ci.yml --exclude=apps --exclude=.vscode --exclude=getconfig.run --exclude=getconfig_diag.drawio --exclude=README.md" \
+                --tar-extra "--exclude=.git* --exclude=apps --exclude=.vscode --exclude=getconfig.run --exclude=getconfig_diag.drawio --exclude=README.md" \
                 --copy \
                 --needroot \
                 --sha256 \
