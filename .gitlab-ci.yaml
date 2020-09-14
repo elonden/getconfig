@@ -1,3 +1,0 @@
-createrun:
-  script: ./apps/msgc.sh
-  
