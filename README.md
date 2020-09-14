@@ -40,7 +40,7 @@ No testing on  RHEl 5,SUSE 10
   * It point to the sys-fs table but because it symbolic links nothing  gathered in the logs.
   * In order to see that data one has to use grab-proc-sys.bsh
 
-## Use external tools ?
+## Use of external tools
 
 https://github.com/matrixzj/support_scripts/blob/master/bash/grab-proc-sys.bsh
 http://people.redhat.com/bubrown/iopseudo/
