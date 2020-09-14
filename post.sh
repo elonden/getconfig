@@ -27,8 +27,8 @@ fi
 # Create tar.gz file
 OFILENAME=${CASE_NUMBER}_${HNAME}_${DATETIME}.tar.gz
 cd ${OUTDIR}
-mv ${TEMPDIR} HVGC_${HNAME} 
-tar cfz ${OUTDIR}/${OFILENAME} ./HVGC_${HNAME} 2>/dev/null 3>&2 3>&1 1>&2
+mv ${TEMPDIR} ${OUTDIR}/HVGC_${HNAME} 
+tar cfz ${OUTDIR}/${OFILENAME} ${OUTDIR}/HVGC_${HNAME} 2>/dev/null 3>&2 3>&1 1>&2
 clear
 #Encrypt if required.
 if [[ -v GPGPASS ]]; then

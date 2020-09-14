@@ -43,14 +43,15 @@ fi
 
 ###### If script is called by the makeself procedure a "$USER_PWD" variable is set where the files are extracted.
 ###### We cd into that directory
-
-if [[ -v ${USER_PWD} ]]; then
-    pushd "${USER_PWD}" || return
-fi
+#
+#if [[ -v ${USER_PWD} ]]; then
+#    pushd "${USER_PWD}" || return
+#fi
 
 #################################################################################
 # INITIALIZE SOME GLOBAL VARIABLES
 #################################################################################
+HNAME=$(uname -n)
 WHTHT=$(tput lines)
 WHTWT=$(tput cols)
 WHTH=$((${WHTHT} - 10 ))
@@ -65,6 +66,7 @@ DATETIME=$(date +%d-%b-%Y_%H-%M)
 TIMEZONE=$(date +%Z)
 ENCRYPT1="p1"
 ENCRYPT2="p2"
+TEST=$1
 
 #################################################################################
 # USAGE FUNCTION
@@ -115,7 +117,7 @@ die() {
         printf "Error:\nCategory : %-2s \nSeverity : %-2s \nSequence : %2s \nDescription : %-50s \n" "${1}" "${2}" "${3}" "${4}"
         if [[ -z "${TEMPDIR}" ]] ; then 
             if [[ -d "${TEMPDIR}" ]] ;then
-            rm -fR "${TEMPDIR}"
+            rm -rf "${TEMPDIR}"
             fi
         fi
     exit $1
@@ -210,12 +212,13 @@ hash -r                                     # Clear command hash
 #ulimit -H -c 0 --                           # Prevent coredumps
 umask 033                                   # Set standard filepermissions to 744
 
+
+
+function input () {
 #################################################################################
 # Show notice
 #################################################################################
 notice
-
-
 
 #################################################################################
 # GET USER INPUT
@@ -277,6 +280,28 @@ Do you want to encrypt the output" ${WHTH} ${WHTW} 3>&1 1>&2 2>&3
     unset ENCRYPT1
     unset ENCRYPT2
     fi
+fi
+}
+############################################################
+# End input function
+
+if [[ ${TEST} == 1 ]] ; then  
+        echo "Script runs as test for deployment"
+        VERBOSE=1
+        CASE_NUMBER=12345678
+        OUTDIR=/tmp/out
+        if [[ ! -d ${OUTDIR} ]]; then
+             mkdir ${OUTDIR} 2> /dev/null
+            if [[ $? -ne 0 ]];then
+              err 00_01_02 
+            fi
+        fi 
+    else
+        echo "Standard input requested"
+        input
+        if [[ -z ${VERBOSE} ]]; then
+            exit 1
+        fi 
 fi
 
 ############################################################

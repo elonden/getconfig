@@ -33,8 +33,7 @@ fi
 # errorlevel category. This is used by the errorlvl.sh functions
 ERRCAT=00
 
-## Hostname
-HNAME=$(uname -n)
+## Hostname (variable already set in getconfig.sh)
 printf "Hostname                 : %30s \n" ${HNAME} >> ${OFILE}
 
 ## Kernel version

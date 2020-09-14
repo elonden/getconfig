@@ -1,4 +1,16 @@
-createrun:
+stages: 
+  - build
+  - test
+
+
+build:
+  stage: build
   script: ./apps/msgc.sh
+  tags:
+    - glci
+
+test:
+  stage: test
+  script: sudo ./getconfig.run 1
   tags: 
     - glci

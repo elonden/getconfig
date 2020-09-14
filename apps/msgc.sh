@@ -35,7 +35,8 @@ ${mkcommand}    --gzip \
                 ${scriptdir} \
                 getconfig.run \
                 GetConfig \
-                ./getconfig.sh
+                ./getconfig.sh 
+                 
 
 if [[ $? == 0 ]]; then
     echo "Success"
