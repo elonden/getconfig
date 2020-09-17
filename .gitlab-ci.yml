@@ -5,6 +5,8 @@ stages:
 build:
   stage: build
   script: ./apps/msgc.sh
+  tags: 
+    - glci
   artifacts:
     untracked: true
     expire_in: 5 days
