@@ -1,7 +1,20 @@
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script: ./apps/msgc.sh
+  artifacts:
+    untracked: true
+    expire_in: 5 days
+    paths:
+      - ./getconfig.run
+
 test:
   stage: test
-  before_script:
-    - ./apps/msgc.sh
   script: sudo ./getconfig.run 1
   tags: 
     - glci
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
