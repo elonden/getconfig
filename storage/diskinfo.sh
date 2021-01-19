@@ -31,7 +31,9 @@ if [[ ! -d ${ODIR} ]]; then
 fi
 
 declare -a DISKS
-DISKS=$(ls /dev/sd*)
+declare -a DEVS
+read -a DISKS < <( ls /dev/sd* )
+read -a DEVS < <(ls /sys/class/block)
 
 # errorlevel category. This is used by the errorlvl.sh functions
 ERRCAT=02
@@ -48,6 +50,18 @@ for DISK in ${DISKS[@]}; do
     echo "################################################"                                 >> ${ODIR}/${DISK#\/dev\/}.txt 2>&1
 done
 }
+
+blockinv () {
+for DEV in ${DEVS[@]}; do
+    pushd /sys/class/block/${DEV} || return                                                    2>/dev/null
+    for i in $(find . -maxdepth 2 -type f) ; do                                              2>/dev/null
+        printf "%-40s :  " "$(basename ${i})"                                                 >> "${ODIR}"/"${DEV}".txt 2>&1
+        cat "${i}"                                                                            >> "${ODIR}"/"${DEV}".txt 2>&1
+    done
+    popd || return                                                                            2>/dev/null
+    done
+}
+
 
 # When sysstat is installed collect some DISK statistics
 iostats () {
@@ -78,6 +92,11 @@ for DISK in ${DISKS[@]}; do
   multipath -ll  ${DISK}                                                                  >> ${ODIR}"/"${DISK#\/dev\/}.mpath.txt 2>&1
 done
 
+
+
+########################################################
+## Execute functions
+
 if [[ "${PACKS[@]}" =~ sg3_utils && (( "${ID}" == centos || "${ID}" == fedora || "${ID}" == opensuse-tumbleweed )) ]]; then
     sgcollection
 fi
@@ -85,6 +104,10 @@ fi
 if [[ "${PACKS[@]}" =~ sysstat ]]; then
     iostats
 fi
+
+
+#blockinv
+
 
 # Additional commands to be implemented
 # blockdev --help

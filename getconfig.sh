@@ -41,13 +41,6 @@ if [ -f /tmp/.setx ]; then
  set -x
 fi
 
-###### If script is called by the makeself procedure a "$USER_PWD" variable is set where the files are extracted.
-###### We cd into that directory
-#
-#if [[ -v ${USER_PWD} ]]; then
-#    pushd "${USER_PWD}" || return
-#fi
-
 #################################################################################
 # INITIALIZE SOME GLOBAL VARIABLES
 #################################################################################
@@ -126,8 +119,9 @@ die() {
 #################################################################################
 #Creating a list of packages that are installed as commands may rely on it
 #################################################################################
-declare -A PACKS
-PACKS=$(rpm -qa | awk -F"-" '{print $1}' | sort -u )
+#declare -a PACKS
+#PACKS=$(rpm -qa | awk -F"-" '{print $1}' | sort -u )
+read -a PACKS <( rpm -qa | awk -F"-" '{print $1}' | sort -u )
 
 
 #################################################################################
@@ -188,20 +182,20 @@ message() {
 #################################################################################
 # Spinner function
 #################################################################################
-spinner()
-{
-    local pid=$!
-    local delay=0.75
-    local spinstr='|/-\'
-    while [ "$(ps a | awk '{print $1}' | grep $pid)" ]; do
-        local temp=${spinstr#?}
-        printf " [%c]  " "$spinstr"
-        local spinstr=$temp${spinstr%"$temp"}
-        sleep $delay
-        printf "\b\b\b\b\b\b"
-    done
-    printf "    \b\b\b\b"
-}
+#spinner()
+# {
+#    local pid=$!
+#    local delay=0.75
+#    local spinstr='|/-\'
+#    while [ "$(ps a | awk '{print $1}' | grep $pid)" ]; do
+#        local temp=${spinstr#?}
+#        printf " [%c]  " "$spinstr"
+#        local spinstr=$temp${spinstr%"$temp"}
+#        sleep $delay
+#        printf "\b\b\b\b\b\b"
+#    done
+#    printf "    \b\b\b\b"
+# }
 
 #################################################################################
 # Setting some security sanity
@@ -213,8 +207,11 @@ hash -r                                     # Clear command hash
 umask 033                                   # Set standard filepermissions to 744
 
 
-
+#################################################################################
+# In interactive mode the input function requests some information.
+#################################################################################
 function input () {
+
 #################################################################################
 # Show notice
 #################################################################################
@@ -223,7 +220,6 @@ notice
 #################################################################################
 # GET USER INPUT
 #################################################################################
-
 #Case number
 CASE_NUMBER=$(./bin/whiptail --title "Case Number" --clear --inputbox \
     "Provide the 8 numeric Hitachi Vantara case number" 10 ${WHTW} 3>&1 1>&2 2>&3  )
@@ -267,7 +263,7 @@ ENCRYPT2=$(./bin/whiptail --title "Encryption password repeat)" --clear --passwo
 }
 
 if [[ "${PACKS[@]}" =~ "gnupg2" || "${PACKS[@]}" =~ "gpg2" ]]; then 
-./bin/whiptail --title "Encryption" --clear --yesno --nocancel "The gpg package is installed. This allows the output to be encrypted. \n
+./bin/whiptail --title "Encryption" --clear --yesno --nocancel --defaultno "The gpg package is installed. This allows the output to be encrypted. \n
 The getconfig.run tool can use a symetric encryption method based on a password of at least 8 characters with a AES128 cipher algorithm.\n
 Do you want to encrypt the output" ${WHTH} ${WHTW} 3>&1 1>&2 2>&3 
 
@@ -289,7 +285,7 @@ if [[ ${TEST} == 1 ]] ; then
         echo "Script runs as test for deployment"
         VERBOSE=1
         CASE_NUMBER=12345678
-        OUTDIR=/tmp/out
+        OUTDIR=/tmp
         if [[ ! -d ${OUTDIR} ]]; then
              mkdir ${OUTDIR} 2> /dev/null
             if [[ $? -ne 0 ]];then

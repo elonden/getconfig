@@ -18,5 +18,12 @@ test:
   script: sudo ./getconfig.run 1
   tags: 
     - glci
+  artifacts:
+      untracked: false
+      expire_in: 5 days
+      paths:
+          - "/tmp/out/*"
+  after_script:
+    - rm -rf /tmp/out
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'

@@ -26,7 +26,6 @@ scriptdir=./
 
 ${mkcommand}    --gzip \
                 --tar-extra "--exclude=.git* --exclude=apps --exclude=.vscode --exclude=getconfig.run --exclude=getconfig_diag.drawio --exclude=README.md" \
-                --notemp \
                 --needroot \
                 --sha256 \
                 --nox11 \
