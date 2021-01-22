@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-BUILD=${CI_COMMIT_SHORT_SHA}
+BUILD=$(cat ./CISHA)
 GCVERSION="8.0.0-${BUILD}"
 #########################################################################################################
 #	HDS Global Contact Center (GSC) Universal GetConfig  Data Collection Script 			            #
