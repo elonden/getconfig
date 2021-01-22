@@ -32,3 +32,4 @@ test:
     - rm -rf /tmp/out
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
+
