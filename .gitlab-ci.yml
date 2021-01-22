@@ -5,8 +5,8 @@ stages:
 build:
   stage: build
   script: 
-    - ./apps/msgc.sh
     - echo ${CI_COMMIT_SHORT_SHA} > ./CISHA
+    - ./apps/msgc.sh
   tags: 
     - glci
   artifacts:
@@ -28,6 +28,7 @@ test:
       expire_in: 5 days
       paths:
           - "/tmp/out/*"
+          - ./getconfig.run
   after_script:
     - rm -rf /tmp/out
   rules:

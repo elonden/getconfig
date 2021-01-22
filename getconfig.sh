@@ -293,7 +293,7 @@ if [[ ${TEST} == 1 ]] ; then
         echo "Script runs as test for deployment"
         VERBOSE=1
         CASE_NUMBER=12345678
-        OUTDIR="/tmp"
+        OUTDIR="/tmp/out"
         if [[ ! -d ${OUTDIR} ]]; then
              mkdir ${OUTDIR} 2> /dev/null
             if [[ $? -ne 0 ]];then
