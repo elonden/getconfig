@@ -18,8 +18,8 @@ build:
 test:
   stage: test
   script: 
-    - echo ${PWD}
-    - chmod +x ./getconfig.run
+    - cp getconfig.run /tmp
+    - pushd /tmp
     - sudo ./getconfig.run 1
   tags: 
     - glci
