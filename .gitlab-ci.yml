@@ -4,7 +4,9 @@ stages:
 
 build:
   stage: build
-  script: ./apps/msgc.sh
+  script: 
+    - ./apps/msgc.sh
+    - echo ${CI_COMMIT_SHORT_SHA}
   tags: 
     - glci
   artifacts:
@@ -16,6 +18,7 @@ build:
 test:
   stage: test
   script: 
+    - echo ${PWD}
     - chmod +x ./getconfig.run
     - sudo ./getconfig.run 1
   tags: 

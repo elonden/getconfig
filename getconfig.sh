@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-GCVERSION="8.0.0"
+BUILD=${CI_COMMIT_SHORT_SHA}
+GCVERSION="8.0.0-${BUILD}"
 #########################################################################################################
 #	HDS Global Contact Center (GSC) Universal GetConfig  Data Collection Script 			            #
 #													                                                    #
@@ -95,6 +96,13 @@ ation or the result of such use.
 echo ""
 exit
 }
+
+###### If script is called by the makeself procedure a "$USER_PWD" variable is set where the files are extracted.
+###### We cd into that directory
+
+if [[ -v ${USER_PWD} ]]; then
+    pushd "${USER_PWD}" || return
+fi
 
 #################################################################################
 # Sourcing the errorlvl.sh
@@ -285,7 +293,7 @@ if [[ ${TEST} == 1 ]] ; then
         echo "Script runs as test for deployment"
         VERBOSE=1
         CASE_NUMBER=12345678
-        OUTDIR=/tmp
+        OUTDIR="/tmp"
         if [[ ! -d ${OUTDIR} ]]; then
              mkdir ${OUTDIR} 2> /dev/null
             if [[ $? -ne 0 ]];then
