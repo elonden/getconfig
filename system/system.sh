@@ -75,7 +75,7 @@ if [[ ! -d ${ODIR}/modules ]]; then
     mkdir ${ODIR}/modules || err 00_01_02
     lsmod  > ${ODIR}/lsmod.txt
 fi
-for I in `lsmod | grep -v "Module" | cut -f1 -d" "` ; do
+for I in $(lsmod | grep -v "Module" | cut -f1 -d" ") ; do
     modinfo $I > ${ODIR}/modules/$I.txt 2>&1 || err 00_02_02
 done
 
