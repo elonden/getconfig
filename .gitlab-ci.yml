@@ -30,7 +30,7 @@ test:
           - "/tmp/out/*"
           - ./getconfig.run
   after_script:
-    - rm -rf /tmp/out
+    - sudo rm -rf /tmp/out
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
 
