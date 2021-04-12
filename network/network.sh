@@ -36,9 +36,9 @@ ERRCAT=01
 cat <<- EOF > ${TEMPDIR}/network/README
 The output of the ip subcommands are one level only
 For example an "ip route" will only show the default routing table
-and not routing information assocaited with different tables that
+and not routing information associated with different tables that
 may be associated to different rules. Verify the "ip rule" output
-if more ruleset have been created.
+if more rulesets have been created.
 
 All output will have three formats, brief, detailed and json for
 automatic parsing in backend systems.
