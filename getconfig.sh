@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-BUILD=$(cat ./CISHA)
+
+# The "buildver" variable will be replaced during CI/CD build process with the short commit SHA.
+BUILD=buildversion
+#BUILD=$(cat ./CISHA)
 GCVERSION="8.0.0-${BUILD}"
 #########################################################################################################
 #	HDS Global Contact Center (GSC) Universal GetConfig  Data Collection Script 			            #
