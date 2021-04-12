@@ -41,6 +41,7 @@ E_00_01_01="Invalid case number entered"
 E_00_01_02="Output directory could not be created"
 E_00_01_03="<ctrl-c> abort detected. Exiting"
 E_00_01_04="Proceed not confirmed"
+E_00_01_05="Change directory failed, Exiting"
 
 E_00_02_01="Command not found"
 E_00_02_02="Command failed. Output is limited or omitted"
