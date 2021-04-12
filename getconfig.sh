@@ -48,8 +48,8 @@ fi
 HNAME=$(uname -n)
 WHTHT=$(tput lines)
 WHTWT=$(tput cols)
-WHTH=$((${WHTHT} - 10 ))
-WHTW=$((${WHTWT} - 20 ))
+WHTH=$((WHTHT - 10 ))
+WHTW=$((WHTWT - 20 ))
 TEMPDIR=$(mktemp -d -t hv_XXXXXXXX)
 CASE_LENGTH=8
 PATTERN='[0-9]{8}'
