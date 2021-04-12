@@ -14,6 +14,7 @@ build:
     untracked: true
     expire_in: 5 days
     paths:
+      - ./getconfig.sh
       - ./getconfig.run
 
 test:
