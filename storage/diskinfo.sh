@@ -92,7 +92,11 @@ for DISK in ${DISKS[@]}; do
   multipath -ll  ${DISK}                                                                  >> ${ODIR}"/"${DISK#\/dev\/}.mpath.txt 2>&1
 done
 
-
+# Multipath configuration that is active
+if [[ -f /usr/sbin/mpathconf ]]; then
+    mpathconf                                                                             >> ${ODIR}"/"mpathconfig.txt 2>&1
+    multipathd show config                                                                >> ${ODIR}"/"mpathconfig.txt 2>&1
+fi
 
 ########################################################
 ## Execute functions
