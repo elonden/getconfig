@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # The "buildver" variable will be replaced during CI/CD build process with the short commit SHA.
-BUILD=buildversion
+BUILD=BUILDVERSION
 #BUILD=$(cat ./CISHA)
 GCVERSION="8.0.0-${BUILD}"
 #########################################################################################################
@@ -132,8 +132,7 @@ die() {
 #################################################################################
 #declare -a PACKS
 #PACKS=$(rpm -qa | awk -F"-" '{print $1}' | sort -u )
-read -a PACKS <( rpm -qa | awk -F"-" '{print $1}' | sort -u )
-
+read -a PACKS < <(rpm -qa --qf "%{NAME} ")
 
 #################################################################################
 # Show notice
