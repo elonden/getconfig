@@ -5,8 +5,9 @@ stages:
 build:
   stage: build
   script:
-    - sed -i 's/buildversion/$CI_COMMIT_SHORT_SHA/g' getconfig.sh
-    - echo ${CI_COMMIT_SHORT_SHA} > ./CISHA
+    - sed -i "s/buildversion/$CI_COMMIT_SHORT_SHA/g" getconfig.sh
+    - echo $CI_COMMIT_SHORT_SHA > ./CISHA
+    - cat ./CISHA
     - head -10 getconfig.sh
     - ./apps/msgc.sh
   tags: 
