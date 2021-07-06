@@ -25,25 +25,28 @@ if [[ ! ${BASH_SOURCE} ]]; then
 fi
 
 ODIR=$TEMPDIR/system
-OFILE=${ODIR}/memory.txt
-if [[ ! -d ${ODIR} ]]; then
-    mkdir ${ODIR}
+OFILE="${ODIR}"/memory.txt
+if [[ ! -d "${ODIR}" ]]; then
+    mkdir "${ODIR}"
 fi
 
 #############################################################################
 ### Memory info
 
 proc() {
-    echo "cat /proc/${1}" > ${ODIR}/${1}
-    cat /proc/${1} >> ${ODIR}/${1}
-}
+    echo "cat /proc/${1}" > "${ODIR}"/"${1}"
+    cat /proc/"${1}" >> "${ODIR}"/"${1}"
+    }
 
 
-for i in "meminfo vmstat slabinfo swaps"; do
+for i in meminfo vmstat slabinfo swaps; do
     proc $i
 done
 
 
-echo "free -th" > ${ODIR}/free
-free -th >> ${ODIR}/free
+echo "free -th" > "${ODIR}"/free
+free -th >> "${ODIR}"/free
 
+if [[ -f /usr/bin/numactl ]]; then 
+    numactl -s >> "${ODIR}"/numactl.txt
+fi
