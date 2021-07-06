@@ -43,7 +43,11 @@ fi
 ###### Turn on debug if required
 if [ -f /tmp/.setx ]; then
  set -x
+ shopt -s extdebug 
 fi
+
+###### Turn on or off shell options.
+shopt -s extglob
 
 #################################################################################
 # INITIALIZE SOME GLOBAL VARIABLES
@@ -214,7 +218,7 @@ set -o nounset                              # Treat unset variables as an error
 \unalias -a                                 # Unset all existing aliases
 hash -r                                     # Clear command hash
 #ulimit -H -c 0 --                           # Prevent coredumps
-umask 033                                   # Set standard filepermissions to 744
+umask 0023                                  # Set standard filepermissions to 744
 
 
 #################################################################################
