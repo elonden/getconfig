@@ -46,7 +46,3 @@ done
 
 echo "free -th" > "${ODIR}"/free
 free -th >> "${ODIR}"/free
-
-if [[ -f /usr/bin/numactl ]]; then 
-    numactl -s >> "${ODIR}"/numactl.txt
-fi
