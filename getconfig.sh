@@ -53,6 +53,7 @@ shopt -s extglob
 # INITIALIZE SOME GLOBAL VARIABLES
 #################################################################################
 HNAME=$(uname -n)
+PATH=${PWD}/bin:/usr/bin:/bin:/sbin:/usr/sbin:/usr/local/bin:$PATH
 WHTHT=$(tput lines)
 WHTWT=$(tput cols)
 WHTH=$((WHTHT - 10 ))
@@ -60,7 +61,6 @@ WHTW=$((WHTWT - 20 ))
 TEMPDIR=$(mktemp -d -t hv_XXXXXXXX)
 CASE_LENGTH=8
 PATTERN='[0-9]{8}'
-PATH=${PWD}/bin:/usr/bin:/bin:/sbin:/usr/sbin:/usr/local/bin:$PATH
 ID=0
 GCERRLOG=${TEMPDIR}/gcerrlog.txt   ##  All getconfig specfic error output should be logged here via the "err" function.
 DATETIME=$(date +%d-%b-%Y_%H-%M)
