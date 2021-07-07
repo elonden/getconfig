@@ -30,15 +30,11 @@ GCVERSION="8.0.0-${BUILD}"
 #       04/06/2020   delroy.blake@hitachivantara                                                        #    
 #                    add linux_hba_info.sh                                                              #
 #########################################################################################################
-#################################################################################
 
+#################################################################################
 #CHECK TO ENSURE ROOT IS RUNNING THE GETCONFIG
 #################################################################################
-login_id=$(id -u)
-if [ "${login_id}" -ne 0 ]; then
-	echo "Only the root user can execute this script"
-	exit 1
-fi
+(( $(id -u) == 0 )) || (clear ; eval echo -e "Only the root user can execute the script" ; exit 1)
 
 ###### Turn on debug if required
 if [ -f /tmp/.setx ]; then
