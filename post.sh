@@ -25,16 +25,16 @@ if [[ ! ${BASH_SOURCE} ]]; then
 fi
 
 # Create tar.gz file
-OFILENAME=${CASE_NUMBER}_${HNAME}_${DATETIME}.tar.gz
-cd ${OUTDIR} || err 00_01_05
-mv ${TEMPDIR} ${OUTDIR}/HVGC_${HNAME} 
-tar cfz ${OUTDIR}/${OFILENAME} ${OUTDIR}/HVGC_${HNAME} 2>/dev/null 3>&2 3>&1 1>&2
+OFILENAME="${CASE_NUMBER}"_"${HNAME}"_"${DATETIME}".tar.gz
+cd "${OUTDIR:?}" || err 00_01_05
+mv "${TEMPDIR}" "${OUTDIR}"/HVGC_${HNAME} 
+tar cfz "${OUTDIR}"/"${OFILENAME}" "${OUTDIR}"/HVGC_"${HNAME}" 2>/dev/null 3>&2 3>&1 1>&2
 clear
 #Encrypt if required.
 if [[ -v GPGPASS ]]; then
-    gpg -c --cipher AES256 --no-symkey-cache --passphrase ${GPGPASS} --batch ${OUTDIR}/${OFILENAME}
+    gpg -c --cipher AES256 --no-symkey-cache --passphrase "${GPGPASS}" --batch "${OUTDIR}"/"${OFILENAME}"
     sleep 2
-    rm -rf ${OUTDIR}/${OFILENAME}
+    rm -rf "${OUTDIR:?}"/"${OFILENAME:?}"
     echo -e "Getconfig output is ${OUTDIR}/${OFILENAME}.gpg"
     echo -e "Send this to Hitachi Vantara Support via https://tuf.hitachivantara.com"
     else
@@ -42,4 +42,4 @@ if [[ -v GPGPASS ]]; then
     echo -e "Send this to Hitachi Vantara Support via https://tuf.hitachivantara.com"
 fi 
 
-rm -rf ${OUTDIR}/HVGC_${HNAME}
+rm -rf "${OUTDIR:?}"/HVGC_"${HNAME:?}"
