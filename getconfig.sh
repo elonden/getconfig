@@ -34,10 +34,15 @@ GCVERSION="8.0.0-${BUILD}"
 #################################################################################
 #CHECK TO ENSURE ROOT IS RUNNING THE GETCONFIG
 #################################################################################
-(( $(id -u) == 0 )) || (clear ; eval echo -e "Only the root user can execute the script" ; exit 1)
+if [[ ! $(id -u) == 0 ]]; then  {
+    clear
+    eval echo -e "Only the root user can execute the script"
+    exit 1 
+    }
+fi
 
 ###### Turn on debug if required
-if [ -f /tmp/.setx ]; then
+if [[ -f /tmp/.setx ]]; then
  set -x
  shopt -s extdebug 
 fi
@@ -75,8 +80,7 @@ GCERRLOG=${TEMPDIR}/gcerrlog.txt
 #################################################################################
 # USAGE FUNCTION
 #################################################################################
-USAGE()
-{
+USAGE() {
 echo "
 VERSION=${GCVERSION}
 
@@ -328,26 +332,26 @@ fi
 ### Calling system info
 ###########################################################
 
-clear && (( ${VERBOSE:-} )) && message "System" "Collecting system info"
-. ./system/system.sh 2>"${ODIR}"/"${GCERRORS}"
-
-clear && (( ${VERBOSE:-} )) && message "CPU" "Collecting CPU info"
-. ./system/cpu.sh 2>"${ODIR}"/"${GCERRORS}"
-
-clear && (( ${VERBOSE:-})) && message "Memory " "Collecting memory information"
-. ./system/memory.sh 2>"${ODIR}"/"${GCERRORS}"
-
-clear && (( ${VERBOSE:-} )) && message "Network" "Collecting network information"
-. ./network/network.sh 2>"${ODIR}"/"${GCERRORS}"
-
-clear && (( ${VERBOSE:-} )) && message "HBA" "Collecting HBA information"
-. ./storage/linux_hba_info.sh 2>"${ODIR}"/"${GCERRORS}"
-
-clear && (( ${VERBOSE:-} )) && message "DISKS" "Collecting disk information"
-. ./storage/diskinfo.sh 2>"${ODIR}"/"${GCERRORS}"
-
-#############################################################
-### Wrapping up by calling post
-###########################################################
-clear && (( ${VERBOSE:-} )) && message "Wrapping up" "Creating getconfig"
-. ./post.sh 2>"${ODIR}"/"${GCERRORS}"
+#clear && (( ${VERBOSE:-} )) && message "System" "Collecting system info"
+#. ./system/system.sh 2>"${ODIR}"/"${GCERRORS}"
+#
+#clear && (( ${VERBOSE:-} )) && message "CPU" "Collecting CPU info"
+#. ./system/cpu.sh 2>"${ODIR}"/"${GCERRORS}"
+#
+#clear && (( ${VERBOSE:-})) && message "Memory " "Collecting memory information"
+#. ./system/memory.sh 2>"${ODIR}"/"${GCERRORS}"
+#
+#clear && (( ${VERBOSE:-} )) && message "Network" "Collecting network information"
+#. ./network/network.sh 2>"${ODIR}"/"${GCERRORS}"
+#
+#clear && (( ${VERBOSE:-} )) && message "HBA" "Collecting HBA information"
+#. ./storage/linux_hba_info.sh 2>"${ODIR}"/"${GCERRORS}"
+#
+#clear && (( ${VERBOSE:-} )) && message "DISKS" "Collecting disk information"
+#. ./storage/diskinfo.sh 2>"${ODIR}"/"${GCERRORS}"
+#
+##############################################################
+#### Wrapping up by calling post
+############################################################
+#clear && (( ${VERBOSE:-} )) && message "Wrapping up" "Creating getconfig"
+#. ./post.sh 2>"${ODIR}"/"${GCERRORS}"
