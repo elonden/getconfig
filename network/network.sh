@@ -65,8 +65,30 @@ done
 ##################################
 # iptables output
 for i in  mangle nat filter ; do
-    iptables -L -v -t ${i}                    > ${ODIR}/iptables_${i}.txt
+    iptables -L -v -t ${i}                    > ${ODIR}/iptables_${i}.txt 
 done
 
+##################################
+# Get firewalld info.
+firewd () {
 
+local cmds=(state get-log-denied get-default=zone get-active-zones get-services list-all-zones get-policies)
 
+    local cmd () {
+        echo -e "\n###################\n#### $1"
+        firewall-cmd --"${1}"
+    }
+
+for i in ${cmds[@]} ; do
+    cmd "${i}"
+done
+
+}
+
+firewall-cmd --state -q
+if [[  $? == 252  ]]; then 
+     echo "firewalld is not running" > "$ODIR}"/firewalld.txt
+     return
+     else
+    firewd > "${ODIR}"/firewalld.txt
+fi
