@@ -63,7 +63,7 @@ esac
 ############################################################
 # grabbing logs
 if [[ -f /var/log/messages ]]; then
-    cp /var/log/messages ${ODIR} 2>${GCERRLOG}
+    cp /var/log/messages ${ODIR} 
 ## include archived messages log in tar
 tar -cvz -f ${ODIR}/messages.tar.gz /var/log/messages* >/dev/null 2>&1
 
