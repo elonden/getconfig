@@ -222,7 +222,8 @@ message() {
 # Setting some security sanity
 #################################################################################
 set -o nounset                              # Treat unset variables as an error
-set -o history -o histexpand                # Enable history expansion
+set -o history 
+#set -o histexpand                           # Enable history expansion
 \unalias -a                                 # Unset all existing aliases
 hash -r                                     # Clear command hash
 #ulimit -H -c 0 --                           # Prevent coredumps
