@@ -70,11 +70,11 @@ done
 
 ##################################
 # Get firewalld info.
-firewd () {
+firewd() {
 
 local cmds=(state get-log-denied get-default=zone get-active-zones get-services list-all-zones get-policies)
 
-    local cmd () {
+    cmd() {
         echo -e "\n###################\n#### $1"
         firewall-cmd --"${1}"
     }
