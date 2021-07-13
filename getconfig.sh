@@ -332,26 +332,26 @@ fi
 ### Calling system info
 ###########################################################
 
-#clear && (( ${VERBOSE:-} )) && message "System" "Collecting system info"
-#. ./system/system.sh 2>"${ODIR}"/"${GCERRORS}"
-#
-#clear && (( ${VERBOSE:-} )) && message "CPU" "Collecting CPU info"
-#. ./system/cpu.sh 2>"${ODIR}"/"${GCERRORS}"
-#
-#clear && (( ${VERBOSE:-})) && message "Memory " "Collecting memory information"
-#. ./system/memory.sh 2>"${ODIR}"/"${GCERRORS}"
-#
-#clear && (( ${VERBOSE:-} )) && message "Network" "Collecting network information"
-#. ./network/network.sh 2>"${ODIR}"/"${GCERRORS}"
-#
-#clear && (( ${VERBOSE:-} )) && message "HBA" "Collecting HBA information"
-#. ./storage/linux_hba_info.sh 2>"${ODIR}"/"${GCERRORS}"
-#
-#clear && (( ${VERBOSE:-} )) && message "DISKS" "Collecting disk information"
-#. ./storage/diskinfo.sh 2>"${ODIR}"/"${GCERRORS}"
-#
-##############################################################
-#### Wrapping up by calling post
-############################################################
-#clear && (( ${VERBOSE:-} )) && message "Wrapping up" "Creating getconfig"
-#. ./post.sh 2>"${ODIR}"/"${GCERRORS}"
+clear && (( ${VERBOSE:-} )) && message "System" "Collecting system info"
+. ./system/system.sh 2>"${ODIR}"/"${GCERRORS}"
+
+clear && (( ${VERBOSE:-} )) && message "CPU" "Collecting CPU info"
+. ./system/cpu.sh 2>"${ODIR}"/"${GCERRORS}"
+
+clear && (( ${VERBOSE:-})) && message "Memory " "Collecting memory information"
+. ./system/memory.sh 2>"${ODIR}"/"${GCERRORS}"
+
+clear && (( ${VERBOSE:-} )) && message "Network" "Collecting network information"
+. ./network/network.sh 2>"${ODIR}"/"${GCERRORS}"
+
+clear && (( ${VERBOSE:-} )) && message "HBA" "Collecting HBA information"
+. ./storage/linux_hba_info.sh 2>"${ODIR}"/"${GCERRORS}"
+
+clear && (( ${VERBOSE:-} )) && message "DISKS" "Collecting disk information"
+. ./storage/diskinfo.sh 2>"${ODIR}"/"${GCERRORS}"
+
+#############################################################
+### Wrapping up by calling post
+###########################################################
+clear && (( ${VERBOSE:-} )) && message "Wrapping up" "Creating getconfig"
+. ./post.sh 2>"${ODIR}"/"${GCERRORS}"
