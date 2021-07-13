@@ -48,7 +48,7 @@ E_00_02_02="Command failed. Output is limited or omitted"
 
 # Network - starts with 01
 E_01_02_00="ip command error. Maybe incorrect parameters or other issue wich may return a non-zero errorlevel"
-E_01_02_01="No network adapters found"                                           # May happen if drivers are not loaded.
+E_01_02_01="No network adapters found. Are drivers loaded."
 
 # Storage - Starts with 02
 E_02_03_00="Command error. May limit amount of information"
