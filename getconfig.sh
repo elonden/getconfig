@@ -58,12 +58,19 @@ TEMPDIR=$(mktemp -d -t hv_XXXXXXXX)
 CASE_LENGTH=8
 PATTERN='[0-9]{8}'
 ID=0
-GCERRLOG=${TEMPDIR}/gcerrlog.txt   ##  All getconfig specfic error output should be logged here via the "err" function.
 DATETIME=$(date +%d-%b-%Y_%H-%M)
 TIMEZONE=$(date +%Z)
 ENCRYPT1="p1"
 ENCRYPT2="p2"
+ODIR="${TEMPDIR}"
 TEST=$1
+# All error output from commands will be logged here if they occur. This file is not used by the err function.
+GCERRORS=gcerrors.txt 
+
+# All getconfig specfic error output should be logged here via the "err" function.
+# This also includes failed feedback from user etc.
+GCERRLOG=${TEMPDIR}/gcerrlog.txt
+
 
 #################################################################################
 # USAGE FUNCTION
@@ -119,9 +126,9 @@ die() {
     ## if something goes wrong in the script exit with called error-code
     clear
         printf "Error:\nCategory : %-2s \nSeverity : %-2s \nSequence : %2s \nDescription : %-50s \n" "${1}" "${2}" "${3}" "${4}"
-        if [[ -z "${TEMPDIR}" ]] ; then 
+        if [[ ! -z "${TEMPDIR}" ]] ; then 
             if [[ -d "${TEMPDIR}" ]] ;then
-            rm -rf "${TEMPDIR}"
+            rm -rf "${TEMPDIR:?}"
             fi
         fi
     exit $1
@@ -132,7 +139,7 @@ die() {
 #################################################################################
 #declare -a PACKS
 #PACKS=$(rpm -qa | awk -F"-" '{print $1}' | sort -u )
-read -a PACKS < <(rpm -qa --qf "%{NAME} ")
+read -a PACKS < <(rpm -qa --qf "%{NAME} ") 2>"${ODIR}"/"${GCERRORS}"
 
 #################################################################################
 # Show notice
@@ -211,6 +218,7 @@ message() {
 # Setting some security sanity
 #################################################################################
 set -o nounset                              # Treat unset variables as an error
+set -o history -o histexpand                # Enable history expansion
 \unalias -a                                 # Unset all existing aliases
 hash -r                                     # Clear command hash
 #ulimit -H -c 0 --                           # Prevent coredumps
@@ -321,25 +329,25 @@ fi
 ###########################################################
 
 clear && (( ${VERBOSE:-} )) && message "System" "Collecting system info"
-. ./system/system.sh 
+. ./system/system.sh 2>"${ODIR}"/"${GCERRORS}"
 
 clear && (( ${VERBOSE:-} )) && message "CPU" "Collecting CPU info"
-. ./system/cpu.sh 
+. ./system/cpu.sh 2>"${ODIR}"/"${GCERRORS}"
 
 clear && (( ${VERBOSE:-})) && message "Memory " "Collecting memory information"
-. ./system/memory.sh 
+. ./system/memory.sh 2>"${ODIR}"/"${GCERRORS}"
 
 clear && (( ${VERBOSE:-} )) && message "Network" "Collecting network information"
-. ./network/network.sh 
+. ./network/network.sh 2>"${ODIR}"/"${GCERRORS}"
 
 clear && (( ${VERBOSE:-} )) && message "HBA" "Collecting HBA information"
-. ./storage/linux_hba_info.sh 
+. ./storage/linux_hba_info.sh 2>"${ODIR}"/"${GCERRORS}"
 
 clear && (( ${VERBOSE:-} )) && message "DISKS" "Collecting disk information"
-. ./storage/diskinfo.sh 
+. ./storage/diskinfo.sh 2>"${ODIR}"/"${GCERRORS}"
 
 #############################################################
 ### Wrapping up by calling post
 ###########################################################
 clear && (( ${VERBOSE:-} )) && message "Wrapping up" "Creating getconfig"
-. ./post.sh
+. ./post.sh 2>"${ODIR}"/"${GCERRORS}"
