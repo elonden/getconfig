@@ -32,8 +32,8 @@ fi
 
 declare -a DISKS
 declare -a DEVS
-read -a DISKS < <( ls /dev/sd* )
-read -a DEVS < <(ls /sys/class/block)
+DISKS=$( ls /dev/sd* )
+DEVS=$(ls /sys/class/block/ )
 
 # errorlevel category. This is used by the errorlvl.sh functions
 ERRCAT=02
