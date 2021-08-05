@@ -101,7 +101,7 @@ fi
 ########################################################
 ## Execute functions
 
-if [[ "${PACKS[@]}" =~ sg3_utils && (( "${ID}" == centos || "${ID}" == fedora || "${ID}" == opensuse-tumbleweed )) ]]; then
+if [[ "${PACKS[@]}" =~ sg3_utils && (( "${ID}" == centos || "${ID}" == fedora || "${ID}" == opensuse-tumbleweed || "${ID}" == rhel )) ]]; then
     sgcollection
 fi
 
