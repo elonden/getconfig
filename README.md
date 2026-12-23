@@ -42,8 +42,8 @@ No testing on  RHEl 5,SUSE 10
 
 ## Use of external tools
 
-https://github.com/matrixzj/support_scripts/blob/master/bash/grab-proc-sys.bsh
-http://people.redhat.com/bubrown/iopseudo/
+- https://github.com/matrixzj/support_scripts/blob/master/bash/grab-proc-sys.bsh
+- http://people.redhat.com/bubrown/iopseudo/
 
 ## Data collection for HV information
 
