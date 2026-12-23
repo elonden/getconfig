@@ -98,6 +98,14 @@ if [[ -f /usr/sbin/mpathconf ]]; then
     multipathd show config                                                                >> ${ODIR}"/"mpathconfig.txt 2>&1
 fi
 
+
+########################################################
+# Device Mapper configuration
+pvdisplay                                                                                 >> ${ODIR}"/"pvdisplay.txt 2>&1
+vgdisplay                                                                                 >> ${ODIR}"/"vgdisplay.txt 2>&1
+lvdisplay                                                                                 >> ${ODIR}"/"lvdisplay.txt 2>&1
+
+
 ########################################################
 ## Execute functions
 
@@ -108,6 +116,8 @@ fi
 if [[ "${PACKS[@]}" =~ sysstat ]]; then
     iostats
 fi
+
+
 
 
 #blockinv
